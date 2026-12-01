@@ -27,7 +27,7 @@ const publications = [
   {
     title: "Reinforcing Action Policies by Prophesying",
     authors: "Jiahui Zhang*, Ze Huang*, Chun Gu, Zipei Ma, Li Zhang",
-    venue: "arXiv preprint arXiv:2511.20633, 2025",
+    venue: "AAAI Conference on Artificial Intelligence (AAAI), 2027",
     links: [
       { label: "paper", href: "https://arxiv.org/abs/2511.20633" },
       {

@@ -29,3 +29,16 @@ Replace `public/jiahui-zhang.webp` if you want to use a different portrait.
 
 The included workflow builds and publishes the static site automatically on
 every push to `main`.
+
+## Publication categories and page outline
+
+Publications remain in `app/page.tsx`. Set `category` to `robotics`,
+`spatial-understanding`, or `driving-generation`; `firstRelease` uses the
+paper's first public release month (`YYYY-MM`) for newest-first ordering
+within each group. The public list currently contains eight papers (5 / 2 / 1).
+Only publicly available publications are listed.
+
+Category headings also supply the links in `app/page-outline.tsx`. On desktop,
+the outline stays on the left and highlights the section in view. On smaller
+screens, **On this page** opens a compact outline. Native anchor links support
+direct URLs and keyboard navigation; scrolling respects reduced-motion settings.

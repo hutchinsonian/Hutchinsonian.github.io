@@ -1,5 +1,9 @@
+import PageOutline from "./page-outline";
+
 const publications = [
   {
+    category: "robotics",
+    firstRelease: "2026-06",
     title: "Learning Transferable Dynamics Priors from Action to World Modeling",
     authors:
       "Ze Huang*, Jiahui Zhang*, Hairuo Liu, Chenxi Zhang, Ran Cheng, Li Zhang",
@@ -13,6 +17,8 @@ const publications = [
     ],
   },
   {
+    category: "spatial-understanding",
+    firstRelease: "2025-08",
     title:
       "UniUGG: Unified 3D Understanding and Generation via Geometric-Semantic Encoding",
     authors:
@@ -25,6 +31,8 @@ const publications = [
     ],
   },
   {
+    category: "robotics",
+    firstRelease: "2025-11",
     title: "Reinforcing Action Policies by Prophesying",
     authors: "Jiahui Zhang*, Ze Huang*, Chun Gu, Zipei Ma, Li Zhang",
     venue: "AAAI Conference on Artificial Intelligence (AAAI), 2027",
@@ -37,6 +45,8 @@ const publications = [
     ],
   },
   {
+    category: "robotics",
+    firstRelease: "2025-06",
     title:
       "4D-VLA: Spatiotemporal Vision-Language-Action Pretraining with Cross-Scene Calibration",
     authors:
@@ -45,6 +55,8 @@ const publications = [
     links: [{ label: "paper", href: "https://arxiv.org/abs/2506.22242" }],
   },
   {
+    category: "spatial-understanding",
+    firstRelease: "2025-03",
     title:
       "From Flatland to Space: Teaching Vision-Language Models to Perceive and Reason in 3D",
     authors:
@@ -60,6 +72,8 @@ const publications = [
     ],
   },
   {
+    category: "robotics",
+    firstRelease: "2026-10",
     title: "Forward Dynamics Models",
     authors:
       "Zipei Ma, Junzhe Jiang, Jiahui Zhang, Juntong Zhang, Chun Gu, Bozhou Zhang, Jiankang Deng, Xiatian Zhu, Li Zhang",
@@ -73,6 +87,8 @@ const publications = [
     ],
   },
   {
+    category: "robotics",
+    firstRelease: "2026-05",
     title:
       "From Imagined Futures to Executable Actions: Mixture of Latent Actions for Robot Manipulation",
     authors:
@@ -87,12 +103,47 @@ const publications = [
     ],
   },
   {
+    category: "driving-generation",
+    firstRelease: "2023-12",
     title:
       "WoVoGen: World Volume-Aware Diffusion for Controllable Multi-Camera Driving Scene Generation",
     authors: "Jiachen Lu, Ze Huang, Zeyu Yang, Jiahui Zhang, Li Zhang",
     venue: "European Conference on Computer Vision (ECCV), 2024",
     links: [{ label: "paper", href: "https://arxiv.org/abs/2312.02934" }],
   },
+];
+
+const publicationGroups = [
+  { id: "robotics", title: "Robotics", outlineLabel: "Robotics" },
+  {
+    id: "spatial-understanding",
+    title: "Spatial Understanding with Multimodal Large Models",
+    outlineLabel: "Multimodal spatial understanding",
+  },
+  {
+    id: "driving-generation",
+    title: "Autonomous Driving and Generation",
+    outlineLabel: "Driving & generation",
+  },
+].map((group) => ({
+  ...group,
+  publications: publications
+    .filter((publication) => publication.category === group.id)
+    .sort((a, b) => b.firstRelease.localeCompare(a.firstRelease)),
+}));
+
+const outlineSections = [
+  { id: "top", label: "Overview" },
+  { id: "research", label: "Research" },
+  {
+    id: "publications",
+    label: "Publications",
+    children: publicationGroups.map((group) => ({
+      id: `publications-${group.id}`,
+      label: group.outlineLabel,
+    })),
+  },
+  { id: "blogs", label: "Blogs" },
 ];
 
 function renderAuthors(authors: string) {
@@ -107,7 +158,9 @@ function renderAuthors(authors: string) {
 
 export default function Home() {
   return (
-    <main>
+    <div className="site-layout">
+      <PageOutline sections={outlineSections} />
+      <main>
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="Back to top">
           JZ
@@ -197,27 +250,50 @@ export default function Home() {
         <section id="publications" aria-labelledby="publications-title">
           <p className="section-number">02</p>
           <h2 id="publications-title">Publications</h2>
-          <ol className="publication-list">
-            {publications.map((publication) => (
-              <li key={publication.title}>
-                <p className="paper-title">{publication.title}</p>
-                <p>{renderAuthors(publication.authors)}</p>
-                <p className="venue">{publication.venue}</p>
-                <p className="paper-links">
-                  {publication.links.map((link) => (
-                    <a
-                      href={link.href}
-                      key={link.label}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      [{link.label}]
-                    </a>
+          <div className="publication-groups">
+            {publicationGroups.map((group, groupIndex) => (
+              <section
+                className="publication-group"
+                id={`publications-${group.id}`}
+                aria-labelledby={`publications-${group.id}-title`}
+                key={group.id}
+              >
+                <div className="publication-group-header">
+                  <h3 id={`publications-${group.id}-title`}>{group.title}</h3>
+                  <span className="publication-count">
+                    {group.publications.length}{" "}
+                    {group.publications.length === 1 ? "paper" : "papers"}
+                  </span>
+                </div>
+                <ol
+                  className="publication-list"
+                  start={publicationGroups
+                    .slice(0, groupIndex)
+                    .reduce((count, previous) => count + previous.publications.length, 1)}
+                >
+                  {group.publications.map((publication) => (
+                    <li key={publication.title}>
+                      <p className="paper-title">{publication.title}</p>
+                      <p>{renderAuthors(publication.authors)}</p>
+                      <p className="venue">{publication.venue}</p>
+                      <p className="paper-links">
+                        {publication.links.map((link) => (
+                          <a
+                            href={link.href}
+                            key={link.label}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            [{link.label}]
+                          </a>
+                        ))}
+                      </p>
+                    </li>
                   ))}
-                </p>
-              </li>
+                </ol>
+              </section>
             ))}
-          </ol>
+          </div>
           <p className="contribution-note">* Equal contribution.</p>
         </section>
 
@@ -234,6 +310,7 @@ export default function Home() {
         <p>© 2026 Jiahui Zhang</p>
         <a href="#top">Back to top ↑</a>
       </footer>
-    </main>
+      </main>
+    </div>
   );
 }

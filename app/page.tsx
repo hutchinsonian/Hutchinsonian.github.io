@@ -60,6 +60,33 @@ const publications = [
     ],
   },
   {
+    title: "Forward Dynamics Models",
+    authors:
+      "Zipei Ma, Junzhe Jiang, Jiahui Zhang, Juntong Zhang, Chun Gu, Bozhou Zhang, Jiankang Deng, Xiatian Zhu, Li Zhang",
+    venue: "arXiv preprint arXiv:2610.13117, 2026",
+    links: [
+      { label: "paper", href: "https://arxiv.org/abs/2610.13117" },
+      {
+        label: "project",
+        href: "https://logosintelligencelab.github.io/FDM/",
+      },
+    ],
+  },
+  {
+    title:
+      "From Imagined Futures to Executable Actions: Mixture of Latent Actions for Robot Manipulation",
+    authors:
+      "Yajie Li, Bozhou Zhang, Chun Gu, Zipei Ma, Jiahui Zhang, Jiankang Deng, Xiatian Zhu, Li Zhang",
+    venue: "International Conference on Machine Learning (ICML), 2026",
+    links: [
+      { label: "paper", href: "https://arxiv.org/abs/2605.12167" },
+      {
+        label: "project",
+        href: "https://logosintelligencelab.github.io/MoLA/",
+      },
+    ],
+  },
+  {
     title:
       "WoVoGen: World Volume-Aware Diffusion for Controllable Multi-Camera Driving Scene Generation",
     authors: "Jiachen Lu, Ze Huang, Zeyu Yang, Jiahui Zhang, Li Zhang",

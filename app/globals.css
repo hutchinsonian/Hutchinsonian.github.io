@@ -447,17 +447,12 @@ p {
   min-height: 0;
 }
 
-.media-stage img,
-.media-stage video {
+.media-stage img {
   display: block;
   width: 100%;
   height: 100%;
   min-height: 0;
   object-fit: contain;
-}
-
-.media-stage video {
-  background: #111820;
 }
 
 .media-caption {
@@ -470,30 +465,6 @@ p {
   color: var(--muted);
   font-size: 0.875rem;
   line-height: 1.5;
-}
-
-.media-switch {
-  display: flex;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-}
-
-.media-switch button {
-  padding: 3px 7px;
-  border: 0;
-  border-radius: 3px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  cursor: pointer;
-}
-
-.media-switch button[aria-pressed="true"] {
-  background: #e9f0f7;
-  color: var(--link);
-  font-weight: 600;
 }
 
 .coming-soon {

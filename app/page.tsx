@@ -9,8 +9,6 @@ const publications = [
       "One dynamics prior for long-horizon world simulation and video-action policy learning.",
     keywords: ["World Models", "Video-Action Policies", "Robot Pretraining"],
     mediaAlt: "A2World action-conditioned world modeling and robot policy framework",
-    demoLabel: "Real-robot manipulation",
-    video: "/papers/a2world/demo.mp4",
     category: "robotics",
     firstRelease: "2026-06",
     title: "Learning Transferable Dynamics Priors from Action to World Modeling",
@@ -32,8 +30,6 @@ const publications = [
       "A shared geometric-semantic representation for spatial understanding and novel-view generation.",
     keywords: ["3D Understanding", "Novel-View Generation", "Multimodal Models"],
     mediaAlt: "UniUGG unifies 3D understanding and generation with geometric-semantic features",
-    demoLabel: "Spatial understanding & generation",
-    video: "/papers/uniugg/demo.mp4",
     category: "spatial-understanding",
     firstRelease: "2025-08",
     title:
@@ -54,8 +50,6 @@ const publications = [
       "Improve robot action policies through reinforcement learning inside an action-conditioned world model.",
     keywords: ["World Models", "Reinforcement Learning", "Policy Post-Training"],
     mediaAlt: "ProphRL world-model simulation and reinforcement learning for robot policies",
-    demoLabel: "Real-robot manipulation",
-    video: "/papers/prophrl/demo.mp4",
     category: "robotics",
     firstRelease: "2025-11",
     title: "Reinforcing Action Policies by Prophesying",
@@ -76,8 +70,6 @@ const publications = [
       "Depth, visual history, and cross-scene calibration give action policies a consistent spatial frame.",
     keywords: ["Vision-Language-Action", "Spatial Reasoning", "RGB-D"],
     mediaAlt: "4D-VLA uses depth and temporal observations for calibrated robot action prediction",
-    demoLabel: "Real-robot manipulation",
-    video: "/papers/4d-vla/demo.mp4",
     category: "robotics",
     firstRelease: "2025-06",
     title:
@@ -97,8 +89,6 @@ const publications = [
       "Seven million spatial question-answer pairs and a benchmark for perceiving and reasoning in 3D.",
     keywords: ["Spatial Reasoning", "SPAR-7M", "Vision-Language Models"],
     mediaAlt: "SPAR dataset and benchmark with spatial perception and reasoning examples",
-    demoLabel: "Spatial understanding",
-    video: undefined,
     category: "spatial-understanding",
     firstRelease: "2025-03",
     title:
@@ -122,8 +112,6 @@ const publications = [
       "Learn from future-state prediction during training and execute actions directly at inference.",
     keywords: ["Robot Foundation Models", "Future Supervision", "Action Prediction"],
     mediaAlt: "Forward Dynamics Models action-to-future training architecture",
-    demoLabel: "Real-robot manipulation",
-    video: "/papers/fdm/demo.mp4",
     category: "robotics",
     firstRelease: "2026-10",
     title: "Forward Dynamics Models",
@@ -145,8 +133,6 @@ const publications = [
       "Turn imagined future videos into executable robot controls through a mixture of latent actions.",
     keywords: ["Latent Actions", "Inverse Dynamics", "Video-to-Action"],
     mediaAlt: "MoLA extracts latent action representations from imagined future videos",
-    demoLabel: "Real-robot manipulation",
-    video: "/papers/mola/demo.mp4",
     category: "robotics",
     firstRelease: "2026-05",
     title:
@@ -169,8 +155,6 @@ const publications = [
       "Generate controllable, spatially consistent driving videos across multiple camera views.",
     keywords: ["Driving Simulation", "Video Generation", "4D World Volumes"],
     mediaAlt: "WoVoGen generates consistent driving scenes across multiple camera views",
-    demoLabel: "Multi-camera generation",
-    video: undefined,
     category: "driving-generation",
     firstRelease: "2023-12",
     title:
@@ -343,9 +327,7 @@ export default function Home() {
                       <PublicationMedia
                         name={publication.name}
                         poster={`/papers/${publication.id}/poster.webp`}
-                        video={publication.video}
                         alt={publication.mediaAlt}
-                        demoLabel={publication.demoLabel}
                       />
                       <div className="paper-content">
                       <p className="venue">{publication.venue}</p>

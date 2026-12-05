@@ -322,8 +322,14 @@ export default function Home() {
                   </span>
                 </div>
                 <ol className="publication-list">
-                  {group.publications.map((publication) => (
-                    <li className="publication" key={publication.id}>
+                  {group.publications.map((publication) => {
+                    const isCoFirstAuthor = publication.authors.includes("Jiahui Zhang*");
+
+                    return (
+                    <li
+                      className={isCoFirstAuthor ? "publication publication-cofirst" : "publication"}
+                      key={publication.id}
+                    >
                       <PublicationMedia
                         name={publication.name}
                         poster={`/papers/${publication.id}/poster.webp`}
@@ -331,7 +337,10 @@ export default function Home() {
                         alt={publication.mediaAlt}
                       />
                       <div className="paper-content">
-                      <p className="venue">{publication.venue}</p>
+                      <p className="venue">
+                        {publication.venue}
+                        {isCoFirstAuthor && <span className="cofirst-label">Co-first author</span>}
+                      </p>
                       <h4 className="paper-title">
                         <a href={publication.links.find((link) => link.label === "project")?.href ?? publication.links[0].href} target="_blank" rel="noreferrer">
                           {publication.title}
@@ -356,7 +365,8 @@ export default function Home() {
                       </p>
                       </div>
                     </li>
-                  ))}
+                    );
+                  })}
                 </ol>
               </section>
             ))}

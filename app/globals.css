@@ -341,6 +341,31 @@ p {
   box-shadow: 0 5px 22px #2455860a;
 }
 
+.publication.publication-cofirst {
+  border-color: #c4a052;
+  background: #fffdf7;
+  box-shadow: inset 3px 0 0 #b58c32, 0 3px 14px #8a651008;
+}
+
+.publication-cofirst:hover,
+.publication-cofirst:focus-within {
+  border-color: #a77b20;
+  box-shadow: inset 3px 0 0 #a77b20, 0 5px 22px #8a651012;
+}
+
+.cofirst-label {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 7px;
+  border: 1px solid #e6d29a;
+  border-radius: 4px;
+  background: #f8efd5;
+  color: #75531a;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .publication-list p {
   margin: 0;
 }

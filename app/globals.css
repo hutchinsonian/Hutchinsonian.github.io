@@ -455,18 +455,6 @@ p {
   object-fit: contain;
 }
 
-.media-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
 .coming-soon {
   color: var(--muted);
   font-style: italic;

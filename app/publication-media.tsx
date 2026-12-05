@@ -1,18 +1,19 @@
 type PublicationMediaProps = {
   name: string;
   poster: string;
+  href: string;
   alt: string;
 };
 
-export default function PublicationMedia({ name, poster, alt }: PublicationMediaProps) {
+export default function PublicationMedia({ name, poster, href, alt }: PublicationMediaProps) {
   return (
     <figure className="paper-media">
       <div className="media-stage">
         <a
-          href={poster}
+          href={href}
           target="_blank"
           rel="noreferrer"
-          aria-label={`Enlarge the ${name} teaser`}
+          aria-label={`Open the ${name} project page`}
         >
           <img
             src={poster}
@@ -24,10 +25,6 @@ export default function PublicationMedia({ name, poster, alt }: PublicationMedia
           />
         </a>
       </div>
-      <figcaption className="media-caption">
-        <span>Paper teaser</span>
-        <a href={poster} target="_blank" rel="noreferrer">Enlarge</a>
-      </figcaption>
     </figure>
   );
 }

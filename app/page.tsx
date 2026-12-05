@@ -327,6 +327,7 @@ export default function Home() {
                       <PublicationMedia
                         name={publication.name}
                         poster={`/papers/${publication.id}/poster.webp`}
+                        href={publication.links.find((link) => link.label === "project")?.href ?? publication.links[0].href}
                         alt={publication.mediaAlt}
                       />
                       <div className="paper-content">

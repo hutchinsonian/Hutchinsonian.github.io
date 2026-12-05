@@ -1,10 +1,10 @@
 :root {
-  --paper: #f7f6f1;
-  --ink: #20211f;
-  --muted: #686a65;
-  --line: #d9d8d1;
-  --link: #174e74;
-  --link-hover: #0c304a;
+  --paper: #f8f9fb;
+  --ink: #202936;
+  --muted: #616b78;
+  --line: #dce1e8;
+  --link: #245586;
+  --link-hover: #153958;
 }
 
 * {
@@ -37,9 +37,9 @@ a:hover {
 
 .site-layout {
   display: grid;
-  grid-template-columns: 184px minmax(0, 900px);
-  gap: 64px;
-  width: min(100% - 64px, 1148px);
+  grid-template-columns: 168px minmax(0, 1000px);
+  gap: 48px;
+  width: min(100% - 64px, 1216px);
   margin: 0 auto;
 }
 
@@ -130,6 +130,11 @@ button:focus-visible {
 }
 
 .wordmark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--ink);
   color: var(--ink);
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-size: 0.8rem;
@@ -154,7 +159,7 @@ button:focus-visible {
 }
 
 article > section {
-  padding: 80px 0;
+  padding: 64px 0;
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 24px;
 }
@@ -165,16 +170,6 @@ article > section {
   gap: 64px;
   align-items: start;
   padding-top: 92px;
-}
-
-.eyebrow,
-.section-number {
-  margin: 0 0 18px;
-  color: var(--muted);
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
 }
 
 h1,
@@ -217,7 +212,7 @@ p {
   border: 1px solid var(--line);
   object-fit: cover;
   object-position: 44% 62%;
-  filter: saturate(0.84) contrast(0.97);
+  border-radius: 6px;
 }
 
 .details {
@@ -271,12 +266,20 @@ p {
   border: 1px solid var(--line);
   color: var(--muted);
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 0.72rem;
+  font-size: 0.875rem;
   letter-spacing: 0.02em;
 }
 
-.publication-groups {
-  counter-reset: papers;
+.publications-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+
+.publications-heading h2 {
+  margin-bottom: 0;
 }
 
 .publication-group {
@@ -284,7 +287,7 @@ p {
 }
 
 .publication-group + .publication-group {
-  margin-top: 56px;
+  margin-top: 48px;
 }
 
 .publication-group-header {
@@ -292,7 +295,7 @@ p {
   align-items: baseline;
   justify-content: space-between;
   gap: 24px;
-  margin: 38px 0 26px;
+  margin: 36px 0 22px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
 }
@@ -309,8 +312,7 @@ p {
 .publication-count {
   flex-shrink: 0;
   color: var(--muted);
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 
 .publication-list {
@@ -319,34 +321,64 @@ p {
   list-style: none;
 }
 
-.publication-list li {
-  position: relative;
-  margin-bottom: 35px;
-  padding-left: 42px;
-  counter-increment: papers;
+.publication {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: 26px;
+  margin-bottom: 22px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 3px 14px #20293604;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.publication-list li::before {
-  content: counter(papers, decimal-leading-zero);
-  position: absolute;
-  top: 2px;
-  left: 0;
-  color: var(--muted);
-  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 0.72rem;
+.publication:hover,
+.publication:focus-within {
+  border-color: #a8bed4;
+  box-shadow: 0 5px 22px #2455860a;
 }
 
 .publication-list p {
   margin: 0;
 }
 
-.publication-list li:last-child {
+.publication-list > li:last-child {
   margin-bottom: 0;
 }
 
 .paper-title {
+  margin: 8px 0 10px;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.08rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.paper-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.paper-title a:hover {
+  color: var(--link);
+}
+
+.paper-content {
+  min-width: 0;
+}
+
+.paper-authors {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.paper-authors strong {
+  color: var(--ink);
 }
 
 .publication-list strong {
@@ -354,21 +386,114 @@ p {
 }
 
 .venue {
-  color: var(--muted);
-  font-style: italic;
+  color: var(--link);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.paper-summary {
+  margin-top: 12px !important;
+  line-height: 1.6;
+}
+
+.paper-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 9px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper-keywords li {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #edf3f9;
+  color: #345878;
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 .paper-links {
   display: flex;
-  gap: 10px;
-  margin-top: 3px !important;
-  font-size: 0.88rem;
+  gap: 18px;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .contribution-note {
-  margin: 32px 0 0;
+  margin: 0;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.875rem;
+}
+
+.paper-media {
+  min-width: 0;
+  margin: 0;
+}
+
+.media-stage {
+  display: grid;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid #e4e9ee;
+  border-radius: 6px;
+  background: #f4f6f8;
+}
+
+.media-stage a {
+  display: grid;
+  min-height: 0;
+}
+
+.media-stage img,
+.media-stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.media-stage video {
+  background: #111820;
+}
+
+.media-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.media-switch {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.media-switch button {
+  padding: 3px 7px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.media-switch button[aria-pressed="true"] {
+  background: #e9f0f7;
+  color: var(--link);
+  font-weight: 600;
 }
 
 .coming-soon {
@@ -522,6 +647,20 @@ footer a {
   .publication-group h3 {
     font-size: 1.3rem;
   }
+
+  .publication {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 18px;
+  }
+
+  .media-stage {
+    max-height: 280px;
+  }
+
+  .paper-title {
+    font-size: 1.15rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -529,7 +668,8 @@ footer a {
     scroll-behavior: auto;
   }
 
-  .outline-toggle svg {
+  .outline-toggle svg,
+  .publication {
     transition: none;
   }
 }

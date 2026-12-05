@@ -1,0 +1,107 @@
+[
+  {
+    "id": "fdm",
+    "project": "https://logosintelligencelab.github.io/FDM/",
+    "poster": "/papers/fdm/poster.webp",
+    "posterSource": "https://logosintelligencelab.github.io/FDM/assets/pipeline.pdf",
+    "video": "/papers/fdm/demo.mp4",
+    "videoSource": "https://logosintelligencelab.github.io/FDM/assets/hero/rollouts.mp4",
+    "clip": {
+      "startSeconds": 2,
+      "durationSeconds": 6,
+      "width": 640,
+      "fps": 18
+    }
+  },
+  {
+    "id": "a2world",
+    "project": "https://logosintelligencelab.github.io/A2World/",
+    "poster": "/papers/a2world/poster.webp",
+    "posterSource": "https://logosintelligencelab.github.io/A2World/docs/resources/teaser.png",
+    "video": "/papers/a2world/demo.mp4",
+    "videoSource": "https://logosintelligencelab.github.io/A2World/docs/resources/real-world-execution/put-chain-in-box.mp4",
+    "clip": {
+      "startSeconds": 15,
+      "durationSeconds": 7,
+      "width": 640,
+      "fps": 18
+    }
+  },
+  {
+    "id": "mola",
+    "project": "https://logosintelligencelab.github.io/MoLA/",
+    "poster": "/papers/mola/poster.webp",
+    "posterSource": "https://logosintelligencelab.github.io/MoLA/assets/method-figure-2.png",
+    "video": "/papers/mola/demo.mp4",
+    "videoSource": "https://logosintelligencelab.github.io/MoLA/video_realworld/20260512_155544.mp4",
+    "clip": {
+      "startSeconds": 8,
+      "durationSeconds": 7,
+      "crop": "600:440:28:322 (left real-robot evaluation panel)",
+      "width": 640,
+      "fps": 18
+    }
+  },
+  {
+    "id": "prophrl",
+    "project": "https://logosintelligencelab.github.io/ProphRL/",
+    "poster": "/papers/prophrl/poster.webp",
+    "posterSource": "https://fleurrr.github.io/assets/teasers/prophrl.webp",
+    "video": "/papers/prophrl/demo.mp4",
+    "videoSource": "https://logosintelligencelab.github.io/ProphRL/assets/videos/rl_behavior/episode_000015_ppt.mp4",
+    "clip": {
+      "startSeconds": 0,
+      "durationSeconds": 2.933333,
+      "width": 640,
+      "fps": 18
+    },
+    "note": "Video explicitly labeled ProphRL (Ours) on official project page. Preserve original 2.93-second duration, loop normally. Poster is reference homepage compression of original official teaser; original large PNG returned incomplete transfer."
+  },
+  {
+    "id": "uniugg",
+    "project": "https://logosintelligencelab.github.io/UniUGG/",
+    "poster": "/papers/uniugg/poster.webp",
+    "posterSource": "https://logosintelligencelab.github.io/UniUGG/assets/images/teaser.png",
+    "video": "/papers/uniugg/demo.mp4",
+    "videoSource": "https://logosintelligencelab.github.io/UniUGG/assets/demo.mp4",
+    "clip": {
+      "startSeconds": 1,
+      "durationSeconds": 8,
+      "width": 720,
+      "fps": 16,
+      "audioRemoved": true
+    },
+    "note": "Excerpt from official narrated demo. Animated examples show spatial question answering and the start of 3D scene generation, not a synthetic camera orbit."
+  },
+  {
+    "id": "4d-vla",
+    "project": "https://github.com/LogosRoboticsGroup/4D-VLA",
+    "poster": "/papers/4d-vla/poster.webp",
+    "posterSource": "https://raw.githubusercontent.com/LogosRoboticsGroup/4D-VLA/main/docs/resources/teaser.png",
+    "video": "/papers/4d-vla/demo.mp4",
+    "videoSource": "https://github.com/user-attachments/assets/9d74a9d3-3ccf-43d4-981f-e1f2575f6cc1",
+    "clip": {
+      "startSeconds": 30,
+      "durationSeconds": 7,
+      "width": 720,
+      "fps": 20,
+      "audioRemoved": true,
+      "crop": "1220:916:28:98"
+    },
+    "note": "Real-robot four-view montage from official README demo. Crop removes explanatory slide text and retains the recorded manipulation panels."
+  },
+  {
+    "id": "spar",
+    "project": "https://logosintelligencelab.github.io/SPAR/",
+    "poster": "/papers/spar/poster.webp",
+    "posterSource": "https://logosintelligencelab.github.io/SPAR/assets/images/teaser.png",
+    "note": "Official project contains interactive question-answering examples and static figures, with no published video found. Use the genuine teaser as a static preview."
+  },
+  {
+    "id": "wovogen",
+    "project": "https://github.com/LogosIntelligenceLab/WoVoGen",
+    "poster": "/papers/wovogen/poster.webp",
+    "posterSource": "https://raw.githubusercontent.com/LogosIntelligenceLab/WoVoGen/main/assets/scene_2.png",
+    "note": "Official repository result figure displays generated multi-camera driving frames across time. No source video is published in its README. Use the real result panel as a static teaser."
+  }
+]

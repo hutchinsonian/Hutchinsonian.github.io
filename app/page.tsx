@@ -1,7 +1,16 @@
 import PageOutline from "./page-outline";
+import PublicationMedia from "./publication-media";
 
 const publications = [
   {
+    id: "a2world",
+    name: "A2World",
+    summary:
+      "One dynamics prior for long-horizon world simulation and video-action policy learning.",
+    keywords: ["World Models", "Video-Action Policies", "Robot Pretraining"],
+    mediaAlt: "A2World action-conditioned world modeling and robot policy framework",
+    demoLabel: "Real-robot manipulation",
+    video: "/papers/a2world/demo.mp4",
     category: "robotics",
     firstRelease: "2026-06",
     title: "Learning Transferable Dynamics Priors from Action to World Modeling",
@@ -12,11 +21,19 @@ const publications = [
       { label: "paper", href: "https://arxiv.org/abs/2606.29501" },
       {
         label: "project",
-        href: "https://logosroboticsgroup.github.io/A2World/",
+        href: "https://logosintelligencelab.github.io/A2World/",
       },
     ],
   },
   {
+    id: "uniugg",
+    name: "UniUGG",
+    summary:
+      "A shared geometric-semantic representation for spatial understanding and novel-view generation.",
+    keywords: ["3D Understanding", "Novel-View Generation", "Multimodal Models"],
+    mediaAlt: "UniUGG unifies 3D understanding and generation with geometric-semantic features",
+    demoLabel: "Spatial understanding & generation",
+    video: "/papers/uniugg/demo.mp4",
     category: "spatial-understanding",
     firstRelease: "2025-08",
     title:
@@ -27,10 +44,18 @@ const publications = [
       "International Conference on Learning Representations (ICLR), 2026",
     links: [
       { label: "paper", href: "https://arxiv.org/abs/2508.11952" },
-      { label: "project", href: "https://fudan-zvg.github.io/UniUGG/" },
+      { label: "project", href: "https://logosintelligencelab.github.io/UniUGG/" },
     ],
   },
   {
+    id: "prophrl",
+    name: "ProphRL",
+    summary:
+      "Improve robot action policies through reinforcement learning inside an action-conditioned world model.",
+    keywords: ["World Models", "Reinforcement Learning", "Policy Post-Training"],
+    mediaAlt: "ProphRL world-model simulation and reinforcement learning for robot policies",
+    demoLabel: "Real-robot manipulation",
+    video: "/papers/prophrl/demo.mp4",
     category: "robotics",
     firstRelease: "2025-11",
     title: "Reinforcing Action Policies by Prophesying",
@@ -40,11 +65,19 @@ const publications = [
       { label: "paper", href: "https://arxiv.org/abs/2511.20633" },
       {
         label: "project",
-        href: "https://logosroboticsgroup.github.io/ProphRL/",
+        href: "https://logosintelligencelab.github.io/ProphRL/",
       },
     ],
   },
   {
+    id: "4d-vla",
+    name: "4D-VLA",
+    summary:
+      "Depth, visual history, and cross-scene calibration give action policies a consistent spatial frame.",
+    keywords: ["Vision-Language-Action", "Spatial Reasoning", "RGB-D"],
+    mediaAlt: "4D-VLA uses depth and temporal observations for calibrated robot action prediction",
+    demoLabel: "Real-robot manipulation",
+    video: "/papers/4d-vla/demo.mp4",
     category: "robotics",
     firstRelease: "2025-06",
     title:
@@ -52,9 +85,20 @@ const publications = [
     authors:
       "Jiahui Zhang*, Yurui Chen*, Yueming Xu, Ze Huang, Yanpeng Zhou, Yu-Jie Yuan, Xinyue Cai, Guowei Huang, Xingyue Quan, Hang Xu, Li Zhang",
     venue: "Advances in Neural Information Processing Systems (NeurIPS), 2025",
-    links: [{ label: "paper", href: "https://arxiv.org/abs/2506.22242" }],
+    links: [
+      { label: "paper", href: "https://arxiv.org/abs/2506.22242" },
+      { label: "project", href: "https://github.com/LogosRoboticsGroup/4D-VLA" },
+    ],
   },
   {
+    id: "spar",
+    name: "SPAR",
+    summary:
+      "Seven million spatial question-answer pairs and a benchmark for perceiving and reasoning in 3D.",
+    keywords: ["Spatial Reasoning", "SPAR-7M", "Vision-Language Models"],
+    mediaAlt: "SPAR dataset and benchmark with spatial perception and reasoning examples",
+    demoLabel: "Spatial understanding",
+    video: undefined,
     category: "spatial-understanding",
     firstRelease: "2025-03",
     title:
@@ -67,11 +111,19 @@ const publications = [
       { label: "paper", href: "https://arxiv.org/abs/2503.22976" },
       {
         label: "project",
-        href: "https://logosroboticsgroup.github.io/SPAR/",
+        href: "https://logosintelligencelab.github.io/SPAR/",
       },
     ],
   },
   {
+    id: "fdm",
+    name: "FDM",
+    summary:
+      "Learn from future-state prediction during training and execute actions directly at inference.",
+    keywords: ["Robot Foundation Models", "Future Supervision", "Action Prediction"],
+    mediaAlt: "Forward Dynamics Models action-to-future training architecture",
+    demoLabel: "Real-robot manipulation",
+    video: "/papers/fdm/demo.mp4",
     category: "robotics",
     firstRelease: "2026-10",
     title: "Forward Dynamics Models",
@@ -87,6 +139,14 @@ const publications = [
     ],
   },
   {
+    id: "mola",
+    name: "MoLA",
+    summary:
+      "Turn imagined future videos into executable robot controls through a mixture of latent actions.",
+    keywords: ["Latent Actions", "Inverse Dynamics", "Video-to-Action"],
+    mediaAlt: "MoLA extracts latent action representations from imagined future videos",
+    demoLabel: "Real-robot manipulation",
+    video: "/papers/mola/demo.mp4",
     category: "robotics",
     firstRelease: "2026-05",
     title:
@@ -103,13 +163,24 @@ const publications = [
     ],
   },
   {
+    id: "wovogen",
+    name: "WoVoGen",
+    summary:
+      "Generate controllable, spatially consistent driving videos across multiple camera views.",
+    keywords: ["Driving Simulation", "Video Generation", "4D World Volumes"],
+    mediaAlt: "WoVoGen generates consistent driving scenes across multiple camera views",
+    demoLabel: "Multi-camera generation",
+    video: undefined,
     category: "driving-generation",
     firstRelease: "2023-12",
     title:
       "WoVoGen: World Volume-Aware Diffusion for Controllable Multi-Camera Driving Scene Generation",
     authors: "Jiachen Lu, Ze Huang, Zeyu Yang, Jiahui Zhang, Li Zhang",
     venue: "European Conference on Computer Vision (ECCV), 2024",
-    links: [{ label: "paper", href: "https://arxiv.org/abs/2312.02934" }],
+    links: [
+      { label: "paper", href: "https://arxiv.org/abs/2312.02934" },
+      { label: "project", href: "https://github.com/LogosIntelligenceLab/WoVoGen" },
+    ],
   },
 ];
 
@@ -229,7 +300,6 @@ export default function Home() {
         </section>
 
         <section id="research" aria-labelledby="research-title">
-          <p className="section-number">01</p>
           <h2 id="research-title">Research</h2>
           <ul className="research-topics" aria-label="Research topics">
             <li>Open-world Embodied Intelligence</li>
@@ -248,10 +318,12 @@ export default function Home() {
         </section>
 
         <section id="publications" aria-labelledby="publications-title">
-          <p className="section-number">02</p>
-          <h2 id="publications-title">Publications</h2>
+          <div className="publications-heading">
+            <h2 id="publications-title">Publications</h2>
+            <p className="contribution-note">* Equal contribution.</p>
+          </div>
           <div className="publication-groups">
-            {publicationGroups.map((group, groupIndex) => (
+            {publicationGroups.map((group) => (
               <section
                 className="publication-group"
                 id={`publications-${group.id}`}
@@ -265,17 +337,28 @@ export default function Home() {
                     {group.publications.length === 1 ? "paper" : "papers"}
                   </span>
                 </div>
-                <ol
-                  className="publication-list"
-                  start={publicationGroups
-                    .slice(0, groupIndex)
-                    .reduce((count, previous) => count + previous.publications.length, 1)}
-                >
+                <ol className="publication-list">
                   {group.publications.map((publication) => (
-                    <li key={publication.title}>
-                      <p className="paper-title">{publication.title}</p>
-                      <p>{renderAuthors(publication.authors)}</p>
+                    <li className="publication" key={publication.id}>
+                      <PublicationMedia
+                        name={publication.name}
+                        poster={`/papers/${publication.id}/poster.webp`}
+                        video={publication.video}
+                        alt={publication.mediaAlt}
+                        demoLabel={publication.demoLabel}
+                      />
+                      <div className="paper-content">
                       <p className="venue">{publication.venue}</p>
+                      <h4 className="paper-title">
+                        <a href={publication.links.find((link) => link.label === "project")?.href ?? publication.links[0].href} target="_blank" rel="noreferrer">
+                          {publication.title}
+                        </a>
+                      </h4>
+                      <p className="paper-authors">{renderAuthors(publication.authors)}</p>
+                      <p className="paper-summary">{publication.summary}</p>
+                      <ul className="paper-keywords" aria-label={`${publication.name} research keywords`}>
+                        {publication.keywords.map((keyword) => <li key={keyword}>{keyword}</li>)}
+                      </ul>
                       <p className="paper-links">
                         {publication.links.map((link) => (
                           <a
@@ -284,21 +367,20 @@ export default function Home() {
                             target="_blank"
                             rel="noreferrer"
                           >
-                            [{link.label}]
+                            {link.label === "paper" ? "Paper" : "Project"}
                           </a>
                         ))}
                       </p>
+                      </div>
                     </li>
                   ))}
                 </ol>
               </section>
             ))}
           </div>
-          <p className="contribution-note">* Equal contribution.</p>
         </section>
 
         <section id="blogs" aria-labelledby="blogs-title">
-          <p className="section-number">03</p>
           <h2 id="blogs-title">Blogs</h2>
           <p className="coming-soon">
             Current work: writing the first post. Stay tuned.
@@ -308,7 +390,7 @@ export default function Home() {
 
       <footer>
         <p>© 2026 Jiahui Zhang</p>
-        <a href="#top">Back to top ↑</a>
+        <a href="#top">Back to top</a>
       </footer>
       </main>
     </div>

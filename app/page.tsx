@@ -375,8 +375,34 @@ export default function Home() {
 
         <section id="blogs" aria-labelledby="blogs-title">
           <h2 id="blogs-title">Blogs</h2>
-          <p className="coming-soon">
-            Current work: writing the first post. Stay tuned.
+          <h3 className="paper-title">
+            <a
+              href="https://logosintelligence.ai/research/openhumaniom/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              OpenHumaniom: A Foundation Model for Humanoids and Beyond
+            </a>
+          </h3>
+          <p>
+            Learning whole-body movement and dexterous manipulation from human
+            and robot demonstrations through cross-embodiment pretraining.
+          </p>
+          <p className="paper-links">
+            <a
+              href="https://logosintelligence.ai/research/openhumaniom/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Blog
+            </a>
+            <a
+              href="https://github.com/LogosIntelligenceLab/OpenHumaniom"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
           </p>
         </section>
       </article>

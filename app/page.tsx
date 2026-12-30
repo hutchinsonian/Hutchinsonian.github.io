@@ -257,10 +257,10 @@ export default function Home() {
               whole-body movement and dexterous manipulation from human and robot demonstrations.
             </p>
             <p>
-              I led the <strong>100,000-hour-scale unified model pretraining project</strong>,
-              spanning egocentric human video, UMI, robot arms, dexterous hands,
-              and humanoids, with hands-on work across data pipelines, training,
-              and real-robot deployment.
+              We used over <strong>150,000 hours</strong> of human and robot data
+              across four pretraining stages, covering more than <strong>100 robot embodiments</strong>.
+              I led the unified model pretraining project, with hands-on work
+              across data pipelines, training, and real-robot deployment.
             </p>
           </div>
         </article>

@@ -29,7 +29,7 @@ body {
 }
 
 main {
-  width: min(840px, 90%);
+  width: min(1000px, 90%);
   margin: 52px auto;
 }
 

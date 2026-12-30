@@ -1,7 +1,8 @@
 # Jiahui Zhang — Academic Homepage
 
-A minimal, typography-first academic homepage inspired by the clarity of
-researcher websites such as `vedder.io`.
+An academic homepage with a compact, white-background layout matching the
+visual style of https://fleurrr.github.io/. The local redesign includes a
+profile, OpenHumaniom technical report, publication teasers, and internships.
 
 ## Local development
 
@@ -30,15 +31,24 @@ Replace `public/jiahui-zhang.webp` if you want to use a different portrait.
 The included workflow builds and publishes the static site automatically on
 every push to `main`.
 
-## Publication categories and page outline
+## Publications and local preview
 
-Publications remain in `app/page.tsx`. Set `category` to `robotics`,
-`spatial-understanding`, or `driving-generation`; `firstRelease` uses the
-paper's first public release month (`YYYY-MM`) for newest-first ordering
-within each group. The public list currently contains eight papers (5 / 2 / 1).
-Only publicly available publications are listed.
+Publication metadata and ordering live in `app/page.tsx`. Each desktop entry
+shows a static teaser, title, authors, venue, resource links, and keywords.
+The eight existing papers retain their metadata. Experience follows publications.
 
-Category headings also supply the links in `app/page-outline.tsx`. On desktop,
-the outline stays on the left and highlights the section in view. On smaller
-screens, **On this page** opens a compact outline. Native anchor links support
-direct URLs and keyboard navigation; scrolling respects reduced-motion settings.
+To preview changes locally after `npm test`, serve the exported site with:
+
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1 --directory out
+```
+
+Open http://127.0.0.1:8765/. The production site updates only after a push to
+`main` triggers the GitHub Pages workflow.
+
+Lato font files are bundled in `public/fonts/` under the SIL Open Font License
+(see `public/fonts/OFL.txt`). OpenHumaniom demonstration images and videos in
+`public/openhumaniom/` come from the shared project's presentation on the
+reference homepage. The four thumbnails open an accessible video dialog;
+videos load only after a click and stop when the dialog closes. The bundled
+videos contain only the video track. Dialog behavior lives in `app/demo-gallery.tsx`.

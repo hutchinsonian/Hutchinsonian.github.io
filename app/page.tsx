@@ -1,5 +1,4 @@
-import PageOutline from "./page-outline";
-import PublicationMedia from "./publication-media";
+import DemoGallery from "./demo-gallery";
 
 const publications = [
   {
@@ -168,37 +167,9 @@ const publications = [
   },
 ];
 
-const publicationGroups = [
-  { id: "robotics", title: "Robotics", outlineLabel: "Robotics" },
-  {
-    id: "spatial-understanding",
-    title: "Spatial Understanding with Multimodal Large Models",
-    outlineLabel: "Multimodal spatial understanding",
-  },
-  {
-    id: "driving-generation",
-    title: "Autonomous Driving and Generation",
-    outlineLabel: "Driving & generation",
-  },
-].map((group) => ({
-  ...group,
-  publications: publications
-    .filter((publication) => publication.category === group.id)
-    .sort((a, b) => b.firstRelease.localeCompare(a.firstRelease)),
-}));
 
-const outlineSections = [
-  { id: "top", label: "Overview" },
-  { id: "research", label: "Research" },
-  {
-    id: "publications",
-    label: "Publications",
-    children: publicationGroups.map((group) => ({
-      id: `publications-${group.id}`,
-      label: group.outlineLabel,
-    })),
-  },
-  { id: "blogs", label: "Blogs" },
+const publicationOrder = [
+  "prophrl", "a2world", "uniugg", "fdm", "mola", "4d-vla", "spar", "wovogen",
 ];
 
 function renderAuthors(authors: string) {
@@ -211,207 +182,153 @@ function renderAuthors(authors: string) {
   );
 }
 
+function venueLabel(venue: string) {
+  const conference = venue.match(/\((AAAI|ECCV|ICLR|ICML|NeurIPS)\)/)?.[1];
+  const year = venue.match(/20\d{2}$/)?.[0] ?? "";
+  if (!conference) return `arXiv preprint, ${year}`;
+  return `${conference} ${year}${venue.includes("Datasets and Benchmarks") ? " · Datasets and Benchmarks" : ""}`;
+}
+
+const demos = [
+  { image: "g1-home.webp", video: "g1-home.mp4", title: "Household tasks in one run" },
+  { image: "bags.jpg", video: "bags.mp4", title: "Carrying a bag to a shelf" },
+  { image: "pillow.webp", video: "pillow.mp4", title: "Picking up a fallen pillow" },
+  { image: "towel.jpg", video: "towel.mp4", title: "Putting towels in a basket" },
+];
+
 export default function Home() {
   return (
-    <div className="site-layout">
-      <PageOutline sections={outlineSections} />
-      <main>
-      <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Back to top">
-          JZ
-        </a>
-        <nav aria-label="Primary navigation">
-          <a href="#research">Research</a>
-          <a href="#publications">Publications</a>
-          <a href="#blogs">Blogs</a>
-        </nav>
+    <main id="top">
+      <header id="about">
+        <div className="identity">
+          <h1>Jiahui Zhang <span lang="zh-Hans">张家辉</span></h1>
+          <nav aria-label="Contact and profiles">
+            <a href="mailto:jiahzhang23@m.fudan.edu.cn">jiahzhang23@m.fudan.edu.cn</a>
+            <a href="https://scholar.google.com/citations?user=yv0iFsIAAAAJ" target="_blank" rel="noreferrer">Google Scholar</a>
+            <a href="https://github.com/hutchinsonian" target="_blank" rel="noreferrer">GitHub</a>
+          </nav>
+        </div>
+        <img
+          className="portrait"
+          src="/jiahui-zhang.webp"
+          width="768"
+          height="1024"
+          alt="Jiahui Zhang seated in a garden"
+          fetchPriority="high"
+        />
+        <div className="bio">
+          <p>
+            I’m Jiahui Zhang, a PhD student at Fudan University’s School of Data
+            Science in Shanghai. I received my bachelor’s degree from Central
+            South University and have interned at <a href="#huawei">HUAWEI</a> and <a href="#phymi">PHYMI</a>.
+          </p>
+          <p id="research">
+            I work on <strong>open-world embodied intelligence, robotic foundation
+            models, and robot data scaling</strong>. My recent work on <a href="#openhumaniom">OpenHumaniom</a> focuses
+            on learning transferable skills from human and robot demonstrations.
+            I’ve also worked on spatial understanding with vision-language models
+            and unified 3D understanding and generation.
+          </p>
+          <p>
+            I expect to graduate in <strong>June 2028</strong> and am interested in
+            research internships in embodied foundation model pretraining and
+            general-purpose physical agents. Please feel free to reach out!
+          </p>
+        </div>
       </header>
 
-      <article id="top">
-        <section className="intro" aria-labelledby="intro-title">
-          <div className="intro-copy">
-            <h1 id="intro-title">I’m Jiahui Zhang.</h1>
-            <p className="lead">
-              I am currently a Ph.D. student at Fudan University, advised by{" "}
-              <a
-                href="https://lzrobots.github.io/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Prof. Li Zhang
+      <section id="blogs" aria-labelledby="reports-title">
+        <h2 id="reports-title">Technical Reports &amp; Blogs</h2>
+        <article id="openhumaniom" aria-labelledby="openhumaniom-title">
+          <a className="report-teaser" href="https://logosintelligence.ai/research/openhumaniom/" target="_blank" rel="noreferrer" aria-label="Read the OpenHumaniom technical report">
+            <img src="/openhumaniom/overview.jpg" width="1920" height="1080" alt="OpenHumaniom humanoid and robot manipulation demonstrations" />
+          </a>
+          <div className="report-copy">
+            <h3 id="openhumaniom-title"><a href="https://logosintelligence.ai/research/openhumaniom/" target="_blank" rel="noreferrer">OpenHumaniom: A Foundation Model for Humanoids and Beyond</a></h3>
+            <p className="resources">
+              <em>Logos Intelligence Lab, 2026</em>
+              <a href="https://logosintelligence.ai/research/openhumaniom/" target="_blank" rel="noreferrer">Report</a>
+              <a href="https://github.com/LogosIntelligenceLab/OpenHumaniom" target="_blank" rel="noreferrer">Code &amp; models</a>
+              <a href="https://github.com/LogosIntelligenceLab/Humaniom-Motion" target="_blank" rel="noreferrer">Humaniom-Motion</a>
+            </p>
+            <p>
+              A cross-embodiment foundation model that unifies visual-language
+              understanding with joint video and action prediction, learning
+              whole-body movement and dexterous manipulation from human and robot demonstrations.
+            </p>
+            <p>
+              I led the <strong>100,000-hour-scale unified model pretraining project</strong>,
+              spanning egocentric human video, UMI, robot arms, dexterous hands,
+              and humanoids, with hands-on work across data pipelines, training,
+              and real-robot deployment.
+            </p>
+          </div>
+        </article>
+        <h3 className="demo-heading">Unitree G1 demonstrations</h3>
+        <DemoGallery demos={demos} />
+      </section>
+
+      <section id="publications" aria-labelledby="publications-title">
+        <h2 id="publications-title">Publications</h2>
+        <p className="note">* Equal contribution. My name is shown in bold.</p>
+        {publicationOrder.map((id) => {
+          const publication = publications.find((paper) => paper.id === id)!;
+          const project = publication.links.find((link) => link.label === "project")?.href ?? publication.links[0].href;
+          return (
+            <article id={publication.id} key={publication.id} className="publication">
+              <a className="pub-teaser" href={project} target="_blank" rel="noreferrer" aria-label={`Open the ${publication.name} project page`}>
+                <img src={`/papers/${publication.id}/poster.webp`} alt={publication.mediaAlt} width="1400" height="850" loading="lazy" decoding="async" />
               </a>
-              .
-            </p>
-            <p>
-              Before joining Fudan, I completed my undergraduate studies at
-              Central South University.
-            </p>
-            <p>
-              Please feel free to reach out. I would be delighted to connect,
-              exchange ideas, and explore potential collaborations.
-            </p>
+              <div className="publication-copy">
+                <h3><a href={project} target="_blank" rel="noreferrer">{publication.title}</a></h3>
+                <p className="authors">{renderAuthors(publication.authors)}</p>
+                <p className="resources">
+                  <em><abbr title={publication.venue}>{venueLabel(publication.venue)}</abbr></em>
+                  {publication.links.map((link) => (
+                    <a href={link.href} key={link.label} target="_blank" rel="noreferrer">
+                      {link.label === "paper" ? "Paper" : "Project"}
+                    </a>
+                  ))}
+                </p>
+                <ul className="pub-keywords" aria-label={`${publication.name} research keywords`}>
+                  {publication.keywords.map((keyword) => <li key={keyword}>{keyword}</li>)}
+                </ul>
+              </div>
+            </article>
+          );
+        })}
+      </section>
+
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <article className="experience-entry" id="phymi">
+          <div className="experience-meta">
+            <span className="company">PHYMI</span>
+            <p>Mar. 2026 – Sep. 2026</p>
+            <p>Shenzhen, China</p>
           </div>
-
-          <figure className="portrait-wrap">
-            <img
-              className="portrait"
-              src="/jiahui-zhang.webp"
-              alt="Jiahui Zhang seated in a garden"
-            />
-          </figure>
-        </section>
-
-        <section className="details" aria-labelledby="details-title">
-          <h2 id="details-title">More information</h2>
-          <ul className="link-list">
-            <li>
-              <span>Email</span>
-              <span className="email-text">
-                jiahzhang23 (at) m (dot) fudan (dot) edu (dot) cn
-              </span>
-            </li>
-            <li>
-              <span>Scholar</span>
-              <a
-                href="https://scholar.google.com/citations?hl=zh-CN&view_op=list_works&gmla=AO4B3js9ymliBvBNPutudO-IXVVcYnl77Hchyi57AQTqYxAsM5-PHmehmiNGCpfjQv7MmqDXkuisf-Z1pikXQ-qFjpM&user=yv0iFsIAAAAJ"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Google Scholar
-              </a>
-            </li>
-          </ul>
-        </section>
-
-        <section id="research" aria-labelledby="research-title">
-          <h2 id="research-title">Research</h2>
-          <ul className="research-topics" aria-label="Research topics">
-            <li>Open-world Embodied Intelligence</li>
-            <li>Robotic Foundation Models</li>
-            <li>Robot Data Scaling</li>
-          </ul>
-          <div className="prose">
-            <p>
-              My research focuses on building general-purpose robotic systems
-              for the open world. I study how scalable model training and
-              large, diverse robot datasets can enable agents to acquire
-              transferable skills and generalize across tasks, environments,
-              and embodiments.
-            </p>
+          <div>
+            <h3>Research Intern · Embodied Foundation Models</h3>
+            <p>Core contributor to World Action model development and pretraining with multi-source, cross-embodiment data, including robot manipulation, human hand motion, and UMI demonstrations.</p>
+            <p>Investigated the characteristics and role of human data in embodied model pretraining, including egocentric video and hand motion, with a focus on how human and robot demonstrations complement each other to support cross-embodiment skill transfer.</p>
+            <p>Responsible for model fine-tuning, inference deployment, and real-robot debugging on the company’s robot platform.</p>
           </div>
-        </section>
-
-        <section id="publications" aria-labelledby="publications-title">
-          <div className="publications-heading">
-            <h2 id="publications-title">Publications</h2>
-            <p className="contribution-note">* Equal contribution.</p>
+        </article>
+        <article className="experience-entry" id="huawei">
+          <div className="experience-meta">
+            <a className="company" href="https://www.huawei.com/" target="_blank" rel="noreferrer">HUAWEI</a>
+            <p>Sep. 2024 – Jun. 2025</p>
+            <p>Shanghai, China</p>
           </div>
-          <div className="publication-groups">
-            {publicationGroups.map((group) => (
-              <section
-                className="publication-group"
-                id={`publications-${group.id}`}
-                aria-labelledby={`publications-${group.id}-title`}
-                key={group.id}
-              >
-                <div className="publication-group-header">
-                  <h3 id={`publications-${group.id}-title`}>{group.title}</h3>
-                  <span className="publication-count">
-                    {group.publications.length}{" "}
-                    {group.publications.length === 1 ? "paper" : "papers"}
-                  </span>
-                </div>
-                <ol className="publication-list">
-                  {group.publications.map((publication) => {
-                    const isCoFirstAuthor = publication.authors.includes("Jiahui Zhang*");
-
-                    return (
-                    <li
-                      className={isCoFirstAuthor ? "publication publication-cofirst" : "publication"}
-                      key={publication.id}
-                    >
-                      <PublicationMedia
-                        name={publication.name}
-                        poster={`/papers/${publication.id}/poster.webp`}
-                        href={publication.links.find((link) => link.label === "project")?.href ?? publication.links[0].href}
-                        alt={publication.mediaAlt}
-                      />
-                      <div className="paper-content">
-                      <p className="venue">
-                        {publication.venue}
-                        {isCoFirstAuthor && <span className="cofirst-label">Co-first author</span>}
-                      </p>
-                      <h4 className="paper-title">
-                        <a href={publication.links.find((link) => link.label === "project")?.href ?? publication.links[0].href} target="_blank" rel="noreferrer">
-                          {publication.title}
-                        </a>
-                      </h4>
-                      <p className="paper-authors">{renderAuthors(publication.authors)}</p>
-                      <p className="paper-summary">{publication.summary}</p>
-                      <ul className="paper-keywords" aria-label={`${publication.name} research keywords`}>
-                        {publication.keywords.map((keyword) => <li key={keyword}>{keyword}</li>)}
-                      </ul>
-                      <p className="paper-links">
-                        {publication.links.map((link) => (
-                          <a
-                            href={link.href}
-                            key={link.label}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            {link.label === "paper" ? "Paper" : "Project"}
-                          </a>
-                        ))}
-                      </p>
-                      </div>
-                    </li>
-                    );
-                  })}
-                </ol>
-              </section>
-            ))}
+          <div>
+            <h3>Research Intern · Multimodal &amp; Robot Learning</h3>
+            <p>Led the 3D spatial understanding component of a unified understanding-and-generation model, integrating spatial perception and reasoning into VLMs while contributing to 3D generation.</p>
+            <p>Responsible for end-to-end model training and inference for 4D-VLA, including spatiotemporal RGB-D representations and cross-scene calibration.</p>
           </div>
-        </section>
+        </article>
+      </section>
 
-        <section id="blogs" aria-labelledby="blogs-title">
-          <h2 id="blogs-title">Blogs</h2>
-          <h3 className="paper-title">
-            <a
-              href="https://logosintelligence.ai/research/openhumaniom/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              OpenHumaniom: A Foundation Model for Humanoids and Beyond
-            </a>
-          </h3>
-          <p>
-            Learning whole-body movement and dexterous manipulation from human
-            and robot demonstrations through cross-embodiment pretraining.
-          </p>
-          <p className="paper-links">
-            <a
-              href="https://logosintelligence.ai/research/openhumaniom/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Blog
-            </a>
-            <a
-              href="https://github.com/LogosIntelligenceLab/OpenHumaniom"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </a>
-          </p>
-        </section>
-      </article>
-
-      <footer>
-        <p>© 2026 Jiahui Zhang</p>
-        <a href="#top">Back to top</a>
-      </footer>
-      </main>
-    </div>
+      <footer><a href="#top">Back to top</a></footer>
+    </main>
   );
 }
